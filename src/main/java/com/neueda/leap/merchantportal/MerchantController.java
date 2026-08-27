@@ -14,4 +14,9 @@ public class MerchantController {
         return payoutRepository.findById(payoutId)
                 .orElseThrow(() -> new RuntimeException("Payout not found"));
     }
-}
+
+    if (!payout.getUSerID().equals(getCurrentUserId())) {
+        throw new AccessDeniedException("You do not have permission to access this payout");
+    
+    }
+    return payout; 
