@@ -21,7 +21,7 @@ public class BatchPayoutJob {
                 payout.setApprovalStatus("PAID");
             } catch (BankTransferException e) {
                 log.error("Transfer failed for payout {}: {}",
-                        payout.getId(), e.getMessage());
+                    payout.getId(), e.getMessage());
                 payout.setApprovalStatus("FAILED");
             }
             payoutRepository.save(payout);
